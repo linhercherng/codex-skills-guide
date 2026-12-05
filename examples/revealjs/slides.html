@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用 reveal.js 製作股票掃描器開發週會簡報的可編輯教學範例。">
+<title>股票掃描器開發週會 · reveal.js 示範</title>
+<link rel="stylesheet" href="assets/reset.css"><link rel="stylesheet" href="assets/reveal.css">
+<link rel="stylesheet" href="assets/monokai.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+  <section id="cover">
+    <p class="eyebrow">開發週會 / reveal.js 實作範例</p>
+    <h1>股票掃描器<br><span>改版怎麼說清楚？</span></h1>
+    <p class="lead">先說明資料檢查，再討論改善與驗收</p>
+    <p class="small">教學情境與示意程式碼，未分析或修改你的原始程式</p>
+    <p class="date">2026.12.05</p>
+    <aside class="notes"><strong>Notes</strong><ul><li>先詢問聽眾：遇到缺資料的股票，應該跳過還是照常產生候選？用這個問題引出今天的討論。</li><li>這份簡報是開發溝通的教學範例，沒有執行股票掃描或引用真實交易數據。</li></ul></aside>
+  </section>
+  <section id="goals">
+    <h2>改版先保留哪些行為？</h2>
+    <p class="lead">逐項討論，避免一次改動所有規則</p>
+    <ol class="reveal-list">
+      <li class="fragment"><strong>缺資料就停止判斷</strong><span>不要把未知資料當成已通過條件。</span></li>
+      <li class="fragment"><strong>報告寫清楚原因</strong><span>讓使用者知道為何有候選，或為何停止。</span></li>
+      <li class="fragment"><strong>保留人工確認</strong><span>候選清單只提供後續檢查的起點。</span></li>
+    </ol>
+    <aside class="notes"><strong>Notes</strong><ul><li>按 Space 逐項揭露。每出現一點，請聽眾確認是否屬於改版必須保留的行為。</li><li>這些是本教學情境的設計條件，並非對現有程式缺陷的判定。</li></ul><br><br><strong>Sources</strong><p>逐步顯示語法：<a href="https://revealjs.com/fragments/">reveal.js Fragments</a></p></aside>
+  </section>
+  <section id="flow">
+    <h2>把資料檢查放在策略前面</h2>
+    <p class="lead">用一張示意流程，先對齊討論範圍</p>
+    <ol class="pipeline" aria-label="示意分析流程">
+      <li><b>01</b><strong>讀取資料</strong><span>取得輸入</span></li>
+      <li><b>02</b><strong>完整性檢查</strong><span>未知就停止</span></li>
+      <li><b>03</b><strong>執行篩選</strong><span>套用既定條件</span></li>
+      <li><b>04</b><strong>輸出報告</strong><span>附狀態與原因</span></li>
+      <li><b>05</b><strong>人工確認</strong><span>檢查候選</span></li>
+    </ol>
+    <p class="callout">改善提案：讓每個階段都能單獨驗證。</p>
+    <aside class="notes"><strong>Notes</strong><ul><li>從左往右介紹。詢問資料不足時，在哪一步停止、要留下什麼訊息。</li><li>流程用於討論模組責任，不宣稱對應到使用者程式的實際函式。</li></ul></aside>
+  </section>
+  <section id="code">
+    <h2>用一小段程式碼說明狀態</h2>
+    <p class="lead">把「資料不足」與「沒有訊號」分開</p>
+    <pre><code class="language-python" data-trim data-line-numbers="1-3|4-6">def summarize_status(data_ok, signal):
+    if not data_ok:
+        return "DATA_MISSING"
+    if signal:
+        return "CANDIDATE"
+    return "NO_SIGNAL"</code></pre>
+    <p class="small">教學用函式，未接上真實資料，也未改寫選股策略。</p>
+    <aside class="notes"><strong>Notes</strong><ul><li>先說明前半段的資料檢查，再按 Space 切換醒目的程式碼行。</li><li>這段程式只是狀態分類範例。CANDIDATE 仍需人工確認，不代表能直接交易。</li></ul><br><br><strong>Sources</strong><p>程式碼與行號：<a href="https://revealjs.com/code/">reveal.js Code</a></p></aside>
+  </section>
+  <section id="proposal" data-markdown>
+    <textarea data-template>
+## 這次先討論兩個改善提案
+
+把資料檢查與策略判斷分開測試。
+
+讓 JSON 與畫面讀取同一份分析結果。
+
+> 先確認現有行為，再決定要改哪個模組。
+
+Note:
+這一頁直接以 Markdown 撰寫。它示範如何快速維護週會內容，並未斷言現有專案一定有這些問題。來源：https://revealjs.com/markdown/
+    </textarea>
+  </section>
+  <section id="acceptance">
+    <h2>用可觀察的結果約定驗收</h2>
+    <table>
+      <thead><tr><th>教學案例</th><th>預期結果</th></tr></thead>
+      <tbody>
+        <tr><td>必要資料不足</td><td>停止判斷，顯示缺少項目</td></tr>
+        <tr><td>資料完整，未符合條件</td><td>回報沒有訊號</td></tr>
+        <tr><td>資料完整，符合條件</td><td>列入候選，等待人工確認</td></tr>
+      </tbody>
+    </table>
+    <p class="callout">討論結束時，記下採用的提案與對應測試。</p>
+    <aside class="notes"><strong>Notes</strong><ul><li>請每位參與者選一個案例，用自己的話描述預期輸出。</li><li>表格是驗收設計示例，並非既有股票程式已執行的測試結果。</li></ul></aside>
+  </section>
+  <section id="reuse">
+    <h2>換成你的內容，就能再次報告</h2>
+    <div class="two-col">
+      <div><h3>編輯內容</h3><p>複製整個範例資料夾。<br>在 slides.html 裡修改標題、流程及備註。</p><pre><code class="language-html" data-trim>&lt;section&gt;
+  &lt;h2&gt;本週進度&lt;/h2&gt;
+  &lt;p&gt;寫下要向聽眾說明的內容。&lt;/p&gt;
+&lt;/section&gt;</code></pre></div>
+      <div><h3>現場操作</h3><ul><li>Space：下一步</li><li>Esc：所有投影片總覽</li><li>S：講者備註與計時器</li><li>F：全螢幕播放</li></ul><p class="small">備註視窗請透過本機 HTTP 服務開啟。</p></div>
+    </div>
+    <aside class="notes"><strong>Notes</strong><ul><li>結尾帶聽眾回到範例操作說明，展示如何複製與修改檔案。</li><li>若要分享整份作品，請連同 assets 資料夾一起複製。</li></ul><br><br><strong>Sources</strong><p><a href="https://revealjs.com/speaker-view/">Speaker View</a>、<a href="https://revealjs.com/markup/">Markup</a></p></aside>
+  </section>
+</div></div>
+<nav class="help" aria-label="簡報操作提示"><a href="index.html">操作說明</a><span>Space 下一步　Esc 總覽　S 備註</span></nav>
+<script src="assets/reveal.js"></script><script src="assets/markdown.js"></script>
+<script src="assets/highlight.js"></script><script src="assets/notes.js"></script>
+<script>
+Reveal.initialize({width:1200,height:750,margin:0.07,hash:true,controls:true,progress:true,slideNumber:'c/t',transition:'fade',pdfSeparateFragments:false,plugins:[RevealMarkdown,RevealHighlight,RevealNotes]});
+</script>
+</body></html>
