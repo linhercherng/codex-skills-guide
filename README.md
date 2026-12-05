@@ -9,6 +9,7 @@
 - [reveal.js 七頁簡報範例](examples/revealjs/)：逐步顯示、程式碼、Markdown 與講者備註。
 - [Impeccable 對照樣本](examples/impeccable/)：刻意含有設計問題的 HTML 與簡單對照頁。
 - [結構化公開目錄](data/catalog.json)。
+- [發布與驗證紀錄](docs/verification.md)。
 
 ## 最近更新
 
